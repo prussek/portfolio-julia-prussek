@@ -124,6 +124,7 @@ h1, h2, h3, p { margin: 0; }
 .strip.rev { animation-direction: reverse; }
 .strip img { width: 300px; height: 170px; object-fit: cover; border-radius: 14px; flex: none; }
 .strip img.contain { object-fit: contain; background: var(--white); }
+.strip img.contain-cream { background: #F9F5EC; }
 .marquee:hover .strip { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }
