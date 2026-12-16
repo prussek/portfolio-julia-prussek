@@ -44,4 +44,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach((s) => io.observe(s));
   }
+
+  // Entrada suave dos blocos ao rolar a página.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll(
+      '.split-side, .service, .step, .tcc-intro > *, .phase-text, .phase .shot, .figures figure, .validate, .case, .branding a, .timeline li, .contact'
+    );
+    document.documentElement.classList.add('js-reveal');
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-visible');
+        // Remove o atraso depois da entrada, para o efeito de passar o mouse responder na hora.
+        setTimeout(() => { el.style.transitionDelay = ''; }, 900);
+        reveal.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+      reveal.observe(el);
+    });
+  }
 });

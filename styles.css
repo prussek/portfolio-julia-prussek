@@ -364,3 +364,51 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 
   .site-footer { text-align: center; font-size: 13px; border-top: 0; padding-top: 0; }
 }
+
+/* ---------- Animações leves ---------- */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); }
+
+.btn, .clink, .menu-toggle {
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s, color .2s, border-color .2s;
+}
+.btn .ext { transition: transform .2s var(--ease); }
+.service, .step, .card, .case, .promises li, .float-tag {
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+}
+.case > img, .figures img, .shot { transition: transform .35s var(--ease); }
+.case { overflow: hidden; }
+.site-nav a { transition: color .2s, background-color .2s; }
+
+/* Só em aparelhos com mouse, para não "grudar" o efeito no toque do celular */
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover { box-shadow: 0 10px 24px rgba(36, 73, 216, .35); }
+  .btn-outline-light:hover { box-shadow: 0 10px 24px rgba(11, 31, 75, .45); }
+  .btn-outline-dark:hover { box-shadow: 0 10px 24px rgba(11, 31, 75, .2); }
+  .btn:hover .ext { transform: translate(2px, -2px); }
+  .clink:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+  .menu-toggle:hover { transform: translateY(-1px); }
+
+  .service:hover, .card:hover, .case:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(11, 31, 75, .1); }
+  .service-accent:hover { box-shadow: 0 14px 32px rgba(36, 73, 216, .3); }
+  .step:hover, .promises li:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 0, 0, .3); }
+  .case:hover > img { transform: scale(1.03); }
+  .figures figure:hover img { transform: scale(1.015); }
+  .hero-photo:hover .float-tag-light { transform: translate(-4px, -4px); }
+  .hero-photo:hover .float-tag-blue { transform: translate(4px, 4px); }
+}
+.btn:active, .clink:active { transform: translateY(0); box-shadow: none; }
+
+/* Entrada suave ao rolar (o script só esconde os blocos se o navegador suportar) */
+.js-reveal .reveal {
+  opacity: 0; translate: 0 16px;
+  transition: opacity .6s var(--ease), translate .6s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+}
+.js-reveal .reveal.is-visible { opacity: 1; translate: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .js-reveal .reveal { opacity: 1; translate: none; }
+  .btn:hover, .clink:hover, .service:hover, .card:hover, .case:hover, .step:hover, .promises li:hover { transform: none; }
+  .case:hover > img, .figures figure:hover img { transform: none; }
+}
