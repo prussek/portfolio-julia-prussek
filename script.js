@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
     const targets = document.querySelectorAll(
-      '.split-side, .service, .step, .tcc-intro > *:not(.video-block), .video-head, .app-video, .phase-text, .phase .shot, .figures figure, .validate, .case, .branding a, .timeline li, .contact'
+      '.split-side, .service, .steps, .tcc-intro > *:not(.video-block), .video-head, .app-video, .phase-text, .phase .shot, .figures figure, .validate, .case, .branding a, .timeline li, .contact'
     );
     document.documentElement.classList.add('js-reveal');
     const reveal = new IntersectionObserver((entries) => {
