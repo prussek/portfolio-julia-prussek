@@ -18,12 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
 
-  // Duplica as imagens de cada faixa para o loop contínuo (as cópias ficam ocultas para leitores de tela).
+  // Duplica os itens de cada faixa para o loop contínuo (as cópias ficam ocultas para leitores de tela).
   document.querySelectorAll('.strip').forEach((strip) => {
-    [...strip.children].forEach((img) => {
-      const copy = img.cloneNode(true);
-      copy.alt = '';
+    [...strip.children].forEach((item) => {
+      const copy = item.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
+      copy.setAttribute('tabindex', '-1');
       copy.classList.add('dup');
       strip.appendChild(copy);
     });
